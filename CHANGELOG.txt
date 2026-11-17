@@ -1,3 +1,8 @@
+#----v26.11.2----#
+-Improve UI/UX
+-Improve notes color
+-Minor bug fixes
+
 #----v26.11.1----#
 -Security fixes
     -Shared notes no longer appear instantly

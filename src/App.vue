@@ -68,15 +68,15 @@
                 <i v-if="note.pinned" class="fa-solid fa-thumbtack"></i>
                 <i v-if="note.link" class="fa-solid fa-link"></i>
               </div>
-              <div class="note-content">
-                <span class="title">
+              <div class="list-notes-note-content">
+                <span class="list-notes-title">
                   {{ note.title }}
                 </span>
-                <div class="note-info">
+                <div class="list-notes-info">
                   <span v-if="note.category" class="badge bg-default txt-small">
                     #{{ note.category }}
                   </span>
-                  <span class="sub-title txt-small">
+                  <span class="txt-small">
                     {{ formatDate(note.date) }}
                   </span>
                 </div>
@@ -162,9 +162,10 @@
               </div>
               <input type="text" v-model="noteTitle" maxlength="30" aria-label="Title" id="note-title"
                 placeholder="Title" required>
-              <CodeEditor v-model="noteContent" :languages="[['markdown', 'Markdown']]" theme="agate" width="100%"
-                height="calc(100dvh - 280px)" padding="4px" font-size="16px" :wrap="true"
-                @textarea="onEditorTextarea" />
+              <div class="editor-wrapper">
+                <CodeEditor v-model="noteContent" :languages="[['markdown', 'Markdown']]" theme="agate" width="100%"
+                  height="100%" padding="4px" font-size="16px" :wrap="true" @textarea="onEditorTextarea" />
+              </div>
               <div class="row d-flex justify-content-between">
                 <div class="add-note-modal-control">
                   <button type="button" class="btn-small bg-default" aria-label="Add a category"
@@ -355,7 +356,7 @@
             <div class="row">
               <p class="version">
                 GPL-3.0 &copy;
-                <a href="https://github.com/seguinleo/Notida/" rel="noopener noreferrer">v26.11.1</a>
+                <a href="https://github.com/seguinleo/Notida/" rel="noopener noreferrer">v26.11.2</a>
               </p>
             </div>
           </div>
@@ -637,10 +638,6 @@
                 Show note
               </button>
             </div>
-            <div class="row txt-small">
-              <i class="fa-solid fa-circle-info" role="none"></i>
-              <span class="italic">If this is a one-time note, it will be deleted as soon as it is displayed.</span>
-            </div>
           </div>
         </div>
         <div v-else-if="sharedNote !== null" class="shared-note">
@@ -648,18 +645,16 @@
             <div v-if="sharedNote.oneTimeAccess" class="row align-center italic">
               The note will be deleted after you read it!
             </div>
-            <p class="title">
+            <h2 class="title">
               {{ sharedNote.title }}
-            </p>
+            </h2>
             <div v-if="sharedNote.reminder" class="row align-center">
               <span class="reminder-date bg-default txt-small">
                 <i class="fa-solid fa-bell"></i>
                 {{ formatDate(sharedNote.reminder) }}
               </span>
             </div>
-            <div class="note-content">
-              <div v-html="sharedNote.contentHtml"></div>
-            </div>
+            <div v-html="sharedNote.contentHtml" class="note-content"></div>
           </div>
           <div v-if="sharedNote.date" class="align-center txt-small">
             {{ formatDate(sharedNote.date) }}
@@ -678,19 +673,20 @@
             { 'fullscreen-note': fullscreenNoteId === note.id }
           ]" @click="toggleFullscreen(note.id, $event)">
             <div class="note-container">
-              <p class="title">
-                {{ note.title }}
-              </p>
+              <div class="title">
+                <h2>{{ note.title }}</h2>
+                <span v-if="note.category" class="badge bg-default">
+                  #{{ note.category }}
+                </span>
+              </div>
               <div v-if="note.reminder" class="row align-center">
                 <span class="reminder-date bg-default txt-small">
                   <i class="fa-solid fa-bell"></i>
                   {{ formatDate(note.reminder) }}
                 </span>
               </div>
-              <div class="note-content">
-                <div v-if="note.hidden">Hidden note</div>
-                <div v-else v-html="note.contentHtml"></div>
-              </div>
+              <div v-if="note.hidden" class="note-content">Hidden note</div>
+              <div v-else v-html="note.contentHtml" class="note-content"></div>
             </div>
             <div class="bottom-note-actions">
               <button type="button" @click.stop="noteActions(note, 'edit-note')" aria-label="Edit note">
@@ -800,8 +796,8 @@ export default {
       allCategories: new Set(),
       newCategory: '',
       allColors: [
-        'bg-default', 'bg-red', 'bg-orange', 'bg-yellow', 'bg-lime', 'bg-green',
-        'bg-cyan', 'bg-light-blue', 'bg-blue', 'bg-purple', 'bg-pink'
+        'bg-default', 'bg-red', 'bg-orange', 'bg-lime', 'bg-green',
+        'bg-cyan', 'bg-blue', 'bg-purple', 'bg-pink'
       ],
       sortOption: localStorage.getItem('sort-notes') || '1',
       lastLoginDate: '',
@@ -1981,6 +1977,9 @@ export default {
 
       if (this.fullscreenNoteId === noteId) {
         this.fullscreenNoteId = null
+        document.querySelectorAll('.note .note-content').forEach(el => {
+          el.scrollTop = 0
+        })
       } else {
         this.fullscreenNoteId = noteId
       }

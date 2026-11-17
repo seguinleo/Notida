@@ -459,11 +459,9 @@ const noteSchema = z.object({
     'bg-default',
     'bg-red',
     'bg-orange',
-    'bg-yellow',
     'bg-lime',
     'bg-green',
     'bg-cyan',
-    'bg-light-blue',
     'bg-blue',
     'bg-purple',
     'bg-pink'

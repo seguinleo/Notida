@@ -71,43 +71,35 @@ body {
     --danger: #ff8181;
 
     .bg-red {
-      background: #ff8787;
+      background: #e47676
     }
 
     .bg-orange {
-      background: #ffc65c;
-    }
-
-    .bg-yellow {
-      background: #fdf488;
+      background: #f1c470
     }
 
     .bg-lime {
-      background: #bcf88a;
+      background: #a9eb7d
     }
 
     .bg-green {
-      background: #80e47a;
+      background: #84e289
     }
 
     .bg-cyan {
-      background: #bbfdec;
-    }
-
-    .bg-light-blue {
-      background: #d2eff7;
+      background: #8fdfff
     }
 
     .bg-blue {
-      background: #b4caf6;
+      background: #8f9aff
     }
 
     .bg-purple {
-      background: #d1acff;
+      background: #b68fff
     }
 
     .bg-pink {
-      background: #fdd0e7;
+      background: #ff8fff
     }
   }
 }
@@ -171,11 +163,12 @@ nav {
   overscroll-behavior: contain;
   font-size: 1rem;
 
-  .nav-buttons {
+  div.nav-buttons {
     button {
       width: 100%;
       font-weight: 700;
       border: 0;
+      padding: 0;
       margin-bottom: 4px;
       display: flex;
       align-items: center;
@@ -234,7 +227,7 @@ nav {
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
-      width: 42px;
+      width: 45px;
     }
 
     .note-icons i {
@@ -242,7 +235,7 @@ nav {
       text-align: center;
     }
 
-    .note-content {
+    .list-notes-note-content {
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -252,41 +245,36 @@ nav {
       gap: 2px;
     }
 
-    .title {
-      font-weight: 700;
+    .list-notes-title {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .note-info {
+    .list-notes-info {
       display: flex;
       align-items: center;
       gap: 6px;
       min-width: 0;
-    }
-
-    .badge {
-      min-width: 0;
-      max-width: 100%;
-      flex-shrink: 1;
-      padding: 0 6px;
-      border-radius: 48px;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .sub-title {
       flex-shrink: 0;
-      opacity: .7;
-      white-space: nowrap;
     }
   }
 }
 
 mark {
   color: #222;
+}
+
+.badge {
+  min-width: 0;
+  max-width: 100%;
+  flex-shrink: 1;
+  padding: 0 6px;
+  border-radius: 48px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 div#bottom-bar {
@@ -431,13 +419,18 @@ li {
   input[type="checkbox"] {
     appearance: none;
     -webkit-appearance: none;
-    width: 1rem;
-    height: 1rem;
-    border-radius: 4px;
-    border: 2px solid rgba(150, 150, 150, .4);
     display: inline-flex;
     justify-content: center;
     align-items: center;
+    flex-shrink: 0;
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-right: 4px;
+    padding: 0;
+    border: 2px solid rgba(150, 150, 150, .6);
+    border-radius: 1rem;
+    background: none;
+    cursor: pointer;
   }
 
   input[type="checkbox"]::before {
@@ -451,10 +444,16 @@ li {
 
   input[type="checkbox"]:checked {
     background: var(--primary);
+    border-color: var(--primary);
   }
 
   input[type="checkbox"]:checked::before {
     transform: scale(1);
+  }
+
+  input[type="checkbox"]:disabled {
+    cursor: default;
+    opacity: 1;
   }
 }
 
@@ -469,6 +468,7 @@ input {
   font-family: OpenSans, Helvetica Neue, Helvetica, Arial, sans-serif;
   font-size: 1rem;
   border-radius: 48px;
+  padding: 0 1rem;
   height: 36px;
   background: none;
   border: 1px solid var(--bg);
@@ -515,17 +515,18 @@ input {
 
 div.note,
 div.shared-note {
-  .note-container {
+  div.note-container {
     overflow-x: hidden;
     overflow-wrap: break-word;
     word-break: break-word;
     width: 100%;
   }
 
-  .title {
-    font-weight: 700;
-    font-size: 1.3rem;
-    text-align: end;
+  div.title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
   }
 
   div.bottom-note-actions {
@@ -536,7 +537,6 @@ div.shared-note {
     align-items: center;
     border: 1px solid var(--bg);
     border-radius: 48px;
-    max-width: 350px;
     gap: 6px;
     padding: 0 8px;
 
@@ -545,8 +545,8 @@ div.shared-note {
       align-items: center;
       justify-content: center;
       font-size: 1.2rem;
-      width: 40px;
-      height: 40px;
+      width: 45px;
+      height: 45px;
       border: 0;
       border-radius: 48px;
     }
@@ -560,8 +560,16 @@ div.note {
   border-radius: 1rem;
   padding: 10px 1rem;
 
-  .note-container {
+  div.note-container {
+    display: flex;
+    flex-direction: column;
     max-height: 420px;
+    overflow: hidden;
+  }
+
+  div.note-content {
+    flex: 1;
+    min-height: 0;
     overflow-y: auto;
   }
 
@@ -590,21 +598,9 @@ div.shared-note {
   margin: 0 auto;
   padding: 10px 1rem;
 
-  .title {
+  div.title {
     text-align: center;
   }
-}
-
-div.done,
-div.close {
-  button {
-    width: 40px;
-    height: 30px;
-  }
-}
-
-div.done button {
-  width: 80px;
 }
 
 div.done button,
@@ -622,7 +618,7 @@ div.hidden-note .note-content {
   filter: blur(5px);
   user-select: none;
   pointer-events: none;
-  padding: 0 7px;
+  padding: 6px !important;
 }
 
 div.fullscreen-note {
@@ -632,18 +628,21 @@ div.fullscreen-note {
   inset: 0;
   background: var(--theme-color) !important;
 
-  .note-container {
+  div.note-container {
     flex-grow: 1;
     max-height: 100dvh;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
 
-    .note-content {
-      width: fit-content;
-      margin: auto;
+    div.note-content {
+      width: auto;
+      margin: 0;
       padding: 0 0 60px;
     }
   }
 
-  .title {
+  div.title {
     text-align: center;
   }
 
@@ -661,7 +660,8 @@ div#colors-section {
   min-height: 30px;
   gap: 8px;
 
-  .btn-color {
+  button.btn-color {
+    padding: 0;
     width: 20px;
     height: 20px;
     border-radius: 48px;
@@ -714,12 +714,25 @@ div.modal {
 }
 
 div#add-note-modal {
+  align-items: stretch;
+
   .popup {
     width: 1200px;
     max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
   }
 
   .popup-content {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+
     input {
       padding: 0;
       border: 0;
@@ -728,28 +741,69 @@ div#add-note-modal {
     }
   }
 
-  .code-editor {
-    margin-bottom: 10px;
+  form {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
   }
 
-  .add-note-modal-control {
+  form>* {
+    flex: 0 0 auto;
+  }
+
+  div.add-note-modal-control {
     display: flex;
     align-items: center;
     gap: 4px;
   }
+
+  .editor-wrapper {
+    flex: 1 1 0;
+    min-height: 0;
+    margin-bottom: 10px;
+  }
 }
 
 div#note-historic-modal {
+  align-items: stretch;
+
   .popup {
-    width: fit-content;
-    max-width: 1200px;
+    width: 1200px;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .popup-content {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .popup-header,
+  .row.bold {
+    flex: 0 0 auto;
+  }
+
+  .row:has(#note-historic-content) {
+    flex: 1;
+    min-height: 0;
+    display: flex;
   }
 
   #note-historic-content {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    overflow-y: auto;
     white-space: pre-wrap;
     word-break: break-word;
-    max-height: calc(100dvh - 120px);
-    overflow-y: auto;
     line-height: initial;
   }
 }
@@ -892,7 +946,7 @@ label.switch-danger {
   }
 }
 
-.version {
+p.version {
   text-align: right;
   margin: 0 4px;
 }
@@ -938,6 +992,7 @@ button.btn-small {
   width: 36px;
   height: 36px;
   border-radius: 48px;
+  padding: 0;
 }
 
 button#btn-unlock-float {
@@ -955,43 +1010,35 @@ button#btn-unlock-float {
 }
 
 .bg-red {
-  background: #5e140c;
+  background: #6b160d
 }
 
 .bg-orange {
-  background: #5e310c;
-}
-
-.bg-yellow {
-  background: #625c24;
+  background: #8b3b0c
 }
 
 .bg-lime {
-  background: #1d4008;
+  background: #2e4209
 }
 
 .bg-green {
-  background: #08400a;
+  background: #0b410d
 }
 
 .bg-cyan {
-  background: #0a4034;
-}
-
-.bg-light-blue {
-  background: #0a3940;
+  background: #0b5052
 }
 
 .bg-blue {
-  background: #0a2f40;
+  background: #0f2d70
 }
 
 .bg-purple {
-  background: #342f59;
+  background: #381b66
 }
 
 .bg-pink {
-  background: #512f59;
+  background: #661b62
 }
 
 @media (min-width: 951px) {
@@ -1022,11 +1069,17 @@ button#btn-unlock-float {
   }
 
   main {
+    flex-flow: row-reverse wrap-reverse;
     justify-content: flex-start;
-    align-items: flex-end;
+    align-items: flex-start;
+    align-content: flex-start;
     padding: 0 4px 90px;
     max-height: 100dvh;
     gap: 4px;
+
+    &:not(:has(div.note)) {
+      flex-flow: row wrap;
+    }
   }
 
   nav {
@@ -1053,36 +1106,41 @@ button#btn-unlock-float {
     div.bottom-note-actions {
       visibility: visible;
       opacity: 1;
-      width: 100%;
-    }
-
-    .note-container {
-      overflow: hidden;
     }
 
     &:not(.fullscreen-note) {
-      flex: 0 0 calc(50% - 2px);
+      flex: 1 0 calc(50% - 2px);
       border-radius: 10px;
       height: 120px;
 
-      .note-content {
-        opacity: .7;
+      div.title,
+      div.note-content {
         pointer-events: none;
-        transform: scale(.7);
-        transform-origin: top left;
-        width: calc(100% / .7);
+        zoom: .7;
       }
 
+      div.note-content {
+        opacity: .7;
+        overflow: hidden;
+      }
+
+      div.title .badge,
       div.bottom-note-actions {
         display: none;
       }
     }
   }
 
-  div.fullscreen-note .note-container {
-    overflow: auto;
-    width: 100%;
-    margin: 0;
+  div.fullscreen-note {
+    div.note-container {
+      margin: 0 auto;
+      width: 100%;
+      max-width: 100%;
+
+      div.note-content {
+        width: 100%;
+      }
+    }
   }
 
   div#colors-section {
@@ -1090,7 +1148,7 @@ button#btn-unlock-float {
   }
 }
 
-.welcome {
+div.welcome {
   display: flex;
   flex-direction: column;
   padding: 2rem 10px 0;
@@ -1102,23 +1160,35 @@ button#btn-unlock-float {
 }
 
 .txt-red {
-  color: #ff0000;
+  color: red
 }
 
 .txt-green {
-  color: #00bd03;
+  color: #0f0
+}
+
+.txt-dark-blue {
+  color: #00f
 }
 
 .txt-blue {
-  color: #2277ff;
+  color: #27f
+}
+
+.txt-cyan {
+  color: #0ff
 }
 
 .txt-pink {
-  color: #f53a9a;
+  color: #f53a9a
 }
 
 .txt-yellow {
-  color: #f5f500;
+  color: #ff0
+}
+
+.txt-brown {
+  color: #412603
 }
 
 .bold {
