@@ -1,33 +1,33 @@
 @font-face {
-  font-family: OpenSans;
+  font-family: Inter;
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('../fonts/OpenSans400.woff2') format('woff2');
+  src: url('../fonts/inter-v20-latin-regular.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: OpenSans;
+  font-family: Inter;
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('../fonts/OpenSans700.woff2') format('woff2');
+  src: url('../fonts/inter-v20-latin-700.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: OpenSans;
+  font-family: Inter;
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url('../fonts/OpenSans400italic.woff2') format('woff2');
+  src: url('../fonts/inter-v20-latin-italic.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: OpenSans;
+  font-family: Inter;
   font-style: italic;
   font-weight: 700;
   font-display: swap;
-  src: url('../fonts/OpenSans700italic.woff2') format('woff2');
+  src: url('../fonts/inter-v20-latin-700italic.woff2') format('woff2');
 }
 
 :root {
@@ -44,11 +44,10 @@
 
 html {
   -webkit-tap-highlight-color: transparent;
-  -webkit-text-size-adjust: 100%;
   scrollbar-color: rgba(150, 150, 150, .4) transparent;
   scrollbar-width: thin;
   accent-color: var(--primary);
-  font-family: OpenSans, Helvetica Neue, Helvetica, Arial, sans-serif;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 body {
@@ -67,7 +66,7 @@ body {
     --surface: #fff;
     --text: #222;
     --hover: rgba(0, 0, 0, .06);
-    --success: #72e663;
+    --success: #62d386;
     --danger: #ff8181;
 
     .bg-red {
@@ -115,15 +114,6 @@ body {
   outline-offset: 2px;
 }
 
-\::-webkit-scrollbar-thumb {
-  background: rgba(150, 150, 150, .4);
-}
-
-\::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
-}
-
 div#layout {
   display: flex;
   height: 100dvh;
@@ -140,9 +130,10 @@ main {
   overflow-x: hidden;
   overflow-y: auto;
   scroll-behavior: smooth !important;
+  min-height: 100dvh;
 
   &.shared-main {
-    padding: 0;
+    padding: 0 0 90px;
     height: 100dvh;
     align-items: flex-start;
   }
@@ -170,13 +161,10 @@ nav {
       border: 0;
       padding: 0;
       margin-bottom: 4px;
-      display: flex;
-      align-items: center;
       justify-content: flex-start;
 
-      i {
-        font-size: 1.2rem;
-        margin-right: 10px;
+      >svg {
+        margin: 0 8px 0 4px;
       }
     }
   }
@@ -184,18 +172,15 @@ nav {
   div#list-notes {
     display: flex;
     flex-direction: column;
-    scrollbar-gutter: stable;
     overflow-y: auto;
     overflow-x: hidden;
     overscroll-behavior: contain;
 
     .note-group {
       button {
-        display: flex;
         flex-direction: row;
-        align-items: center;
         width: 100%;
-        height: 54px;
+        height: 58px;
         border-radius: 0;
         border: 0;
         font-size: .9rem;
@@ -225,14 +210,16 @@ nav {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       flex-shrink: 0;
-      width: 45px;
-    }
+      width: 46px;
 
-    .note-icons i {
-      width: 16px;
-      text-align: center;
+      svg {
+        width: .8em;
+        height: .8em;
+        margin: 0;
+        opacity: .8;
+      }
     }
 
     .list-notes-note-content {
@@ -264,13 +251,17 @@ nav {
 
 mark {
   color: #222;
+
+  &.current-match {
+    background: cyan;
+  }
 }
 
 .badge {
   min-width: 0;
   max-width: 100%;
   flex-shrink: 1;
-  padding: 0 6px;
+  padding: 2px 6px;
   border-radius: 48px;
   white-space: nowrap;
   overflow: hidden;
@@ -279,9 +270,9 @@ mark {
 
 div#bottom-bar {
   position: fixed;
-  bottom: 0;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  bottom: 1.5rem;
+  left: 0;
+  right: 0;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -289,9 +280,9 @@ div#bottom-bar {
   z-index: 2;
 
   button {
-    width: 45px;
-    height: 45px;
-    font-size: 1.2rem;
+    width: 46px;
+    height: 46px;
+    font-size: 1.25rem;
   }
 }
 
@@ -301,6 +292,7 @@ div#error-notification,
 div#search-section,
 button#btn-add-note,
 button#sidebar-indicator {
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   background: var(--glass-bg);
 }
@@ -310,7 +302,7 @@ div#search-section {
   display: flex;
   align-items: center;
   max-width: 220px;
-  height: 45px;
+  height: 46px;
   border-radius: 48px;
   border: 1px solid var(--bg);
   padding: 10px;
@@ -319,25 +311,35 @@ div#search-section {
     box-shadow: 0 1px 3px rgba(0, 0, 0, .3);
   }
 
-  i {
-    font-size: 1.2rem;
-    margin: 0 4px;
-  }
-
   input {
     flex-grow: 1;
     padding: 0 4px;
-    height: 45px;
+    height: 46px;
     border: 0;
     border-radius: 0;
     outline: none;
     -webkit-appearance: none;
     appearance: none;
   }
+
+  .search-nav {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .search-nav button {
+    width: 2rem;
+    height: 2rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
 }
 
 h1 {
-  font-size: 1.6rem;
+  font-size: 1.8rem;
+  letter-spacing: -.02rem;
   margin: 1rem 0
 }
 
@@ -409,7 +411,7 @@ pre {
 }
 
 li {
-  margin-left: -1.2rem;
+  margin-left: -1.25rem;
 
   &:has(input[type="checkbox"]) {
     list-style: none;
@@ -423,8 +425,8 @@ li {
     justify-content: center;
     align-items: center;
     flex-shrink: 0;
-    width: 1.2rem;
-    height: 1.2rem;
+    width: 1.25rem;
+    height: 1.25rem;
     margin-right: 4px;
     padding: 0;
     border: 2px solid rgba(150, 150, 150, .6);
@@ -462,10 +464,31 @@ img {
   border-radius: 4px;
 }
 
+button>svg,
+div#search-section>svg,
+.row>svg,
+.reminder-date>svg {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  margin: 0 4px;
+}
+
+button.btn-small>svg,
+div#bottom-bar button>svg,
+div.bottom-note-actions button>svg,
+div.search-nav button>svg {
+  margin: 0;
+}
+
+button>svg {
+  pointer-events: none;
+}
+
 select,
 button,
 input {
-  font-family: OpenSans, Helvetica Neue, Helvetica, Arial, sans-serif;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 1rem;
   border-radius: 48px;
   padding: 0 1rem;
@@ -475,6 +498,9 @@ input {
 }
 
 button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   cursor: pointer;
 
   &:not(.btn-color) {
@@ -522,6 +548,18 @@ div.shared-note {
     width: 100%;
   }
 
+  div.shared-note-menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    input,
+    button {
+      width: 100%;
+    }
+  }
+
   div.title {
     display: flex;
     justify-content: space-between;
@@ -541,12 +579,9 @@ div.shared-note {
     padding: 0 8px;
 
     button {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-      width: 45px;
-      height: 45px;
+      font-size: 1.25rem;
+      width: 46px;
+      height: 46px;
       border: 0;
       border-radius: 48px;
     }
@@ -558,7 +593,7 @@ div.note {
   flex-direction: column;
   align-items: center;
   border-radius: 1rem;
-  padding: 10px 1rem;
+  padding: 8px 1rem;
 
   div.note-container {
     display: flex;
@@ -596,7 +631,7 @@ div.shared-note {
   width: fit-content;
   max-width: 100%;
   margin: 0 auto;
-  padding: 10px 1rem;
+  padding: 8px 1rem;
 
   div.title {
     text-align: center;
@@ -808,6 +843,18 @@ div#note-historic-modal {
   }
 }
 
+form.totp-confirm {
+  display: flex;
+  gap: 0.5rem;
+
+  input,
+  button {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+  }
+}
+
 .row {
   margin-bottom: 10px;
 }
@@ -851,10 +898,6 @@ label.custom-check {
 .reminder-date {
   padding: 4px 8px;
   border-radius: 24px;
-
-  i {
-    margin-right: 4px;
-  }
 
   input {
     display: none;
@@ -970,7 +1013,7 @@ div#error-notification {
   right: 2rem;
   text-align: center;
   max-width: 320px;
-  padding: 10px 1rem;
+  padding: 8px 1rem;
   border-radius: 1rem;
   z-index: 999;
 }
@@ -997,9 +1040,6 @@ button.btn-small {
 
 button#btn-unlock-float {
   position: fixed;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
@@ -1113,6 +1153,10 @@ button#btn-unlock-float {
       border-radius: 10px;
       height: 120px;
 
+      &:first-of-type:nth-last-of-type(odd) {
+        flex-basis: 100%;
+      }
+
       div.title,
       div.note-content {
         pointer-events: none;
@@ -1153,10 +1197,15 @@ div.welcome {
   flex-direction: column;
   padding: 2rem 10px 0;
   max-width: 700px;
+  margin: auto;
 
   img {
     margin: 4px;
   }
+}
+
+.txt-primary {
+  color: #62d386
 }
 
 .txt-red {
@@ -1283,5 +1332,5 @@ div.welcome {
 }
 
 .txt-small {
-  font-size: .75rem !important;
+  font-size: .8rem !important;
 }

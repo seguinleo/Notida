@@ -1,3 +1,16 @@
+#----v27.0----# !! BREAKING CHANGES - DATABASE CHANGED !!
+-E2EE support
+    -All notes in the cloud are now encrypted/decrypted on the client side; the server can never access the unencrypted content.
+    -Notes created with an earlier version will no longer be usable; user accounts too; please perform a BACKUP before updating!
+    -Notes are now encrypted with XChaCha20-Poly1305.
+-Add 2FA
+-Add password-protected shared notes
+-Bring back export options
+-Improve search
+-Improve UI/UX and accessibility
+-Optimize build
+-Minor bug fixes
+
 #----v26.11.2----#
 -Improve UI/UX
 -Improve notes color

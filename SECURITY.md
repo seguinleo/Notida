@@ -1,17 +1,18 @@
 # Security Policy
 
-## Node.js version
+## Node.js
 
-| Version                | Supported          |
-|------------------------|--------------------|
-| 26.x                   | 🟢                 |
-| 25.x                   | 🟠                 |
-| 24.x (recommended LTS) | 🟢                 |
-| < 24                   | 🔴                 |
+| Version | Supported |
+| :------ | ------: |
+| 27.x    | y               |
+| 26.x    | y (recommended) |
+| 25.x    | y               |
+| 24.x    | y               |
+| < 24    | n               |
 
-## Docker version
+## Docker
 I recommend using the latest version of Docker images.
 
-## Reporting a Vulnerability
+## Reporting a vulnerability
 
 If you discover a security vulnerability please use [vulnerabilities](https://github.com/seguinleo/Notida/security) to report it. All security vulnerabilities will be promptly fixed.

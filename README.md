@@ -15,23 +15,22 @@ A fast, private and secure web notebook.
 * **Cross-device sync**: Access your notes across all your devices by signing in with a username and password. No email address required.
 * **Public sharing**: Share individual notes with anyone through randomly generated URLs.
 * **Customization**: Personalize the application's color theme to suit your preferences.
-* **Accessibility**: Designed with accessibility in mind, including high-contrast colors, ARIA attributes and keyboard-accessible interactive elements.
 
 ## Security
 
 Privacy and security are fundamental principles of Notida. The application incorporates multiple security mechanisms and follows the recommendations of OWASP.
 
-* **Data encryption**: Notes are encrypted in the database using AES-256-GCM.
+* **E2EE**: Notes are encrypted using a DEK derived from your password and via XChaCha20-Poly1305. Your notes are end-to-end encrypted: the server never sees your password or your notes. If you forget your password, your notes cannot be recovered.
 * **Biometric app locking**: Lock the application using your device's biometric authentication (fingerprint, face recognition, etc.). Biometric data never leaves your device. Authentication is handled locally and is used as an additional application access-control mechanism.
-* **RGPD**: Accounts are automatically deleted after one year of inactivity after the last login.
+* **GDPR**: Accounts are automatically deleted after one year of inactivity after the last login.
 
-## Todo
+<img src="https://raw.githubusercontent.com/seguinleo/Notida/main/img/e2ee.jpg" alt="e2ee" width="400">
 
-* 2FA protection
+[Google Cloud docs](https://docs.cloud.google.com/kms/docs/envelope-encryption), [libsodium-sumo](https://www.npmjs.com/package/libsodium-sumo)
 
 ## Community
 
-If you find [issues](https://github.com/seguinleo/Notida/issues), [vulnerabilities](https://github.com/seguinleo/Notida/security) or if you have any [suggestions](https://github.com/seguinleo/Notida/discussions) to improve this project, feel free to discuss!
+If you find [issues](https://github.com/seguinleo/Notida/issues), [vulnerabilities](https://github.com/seguinleo/Notida/security) or if you have any [suggestions](https://github.com/seguinleo/Notida/discussions), feel free to discuss!
 
 ## Self-hosting
 
@@ -48,7 +47,6 @@ The main security features are enabled by default, but for production use, I rec
 * Change NODE_ENV to "production" in ``.env``
 * Edit all users, passwords and secret keys
 * Edit nginx configuration to add SSL
-* Store the MASTER_KEY in a secure vault like AWS KMS, Azure Key Vault or a self-hosted solution like Hashicorp
 
 ``.env`` template, at the root of the project
 
@@ -69,9 +67,10 @@ REDIS_URL=redis://redis:6379
 # ALLOWED URL FOR CORS PRODUCTION
 ORIGIN_URL=
 
-MASTER_KEY=
+# 64 hex characters (32 random bytes): openssl rand -hex 32
 SESSION_SECRET=
 CSRF_SECRET=
+TOTP_SECRET=
 
 MYSQL_ROOT_PASSWORD=a_strong_password
 MYSQL_DATABASE=notida
@@ -82,4 +81,4 @@ MYSQL_PASSWORD=a_strong_password
 > [!IMPORTANT]
 > Once built, the website is available at localhost:8787, but if you want to deploy it on a public server, you need to install a SSL certificate to use note encryption (Web Crypto API requires HTTPs).
 
-Special thanks to [simple-code-editor](https://github.com/justcaliturner/simple-code-editor), [DOMPurify](https://github.com/cure53/DOMPurify), [marked](https://github.com/markedjs/marked) and [Iro](https://github.com/jaames/iro.js)
+Special thanks to [CodeJar](https://github.com/antonmedv/codejar), [DOMPurify](https://github.com/cure53/DOMPurify), [marked](https://github.com/markedjs/marked) and [Iro](https://github.com/jaames/iro.js)
