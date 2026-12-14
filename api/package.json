@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "argon2": "^0.45.2",
+    "argon2": "^0.45.3",
     "connect-redis": "^11.0.0",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",

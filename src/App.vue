@@ -1261,6 +1261,9 @@ export default {
           if (data.totpRequired) {
             this.totpRequired = true
             this.showError(data.message ?? 'Enter your 2FA code')
+            this.$nextTick(() => {
+              document.querySelector('#totp-login')?.focus()
+            })
             return
           }
           document.querySelector('#psswd-login').value = ''

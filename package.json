@@ -27,11 +27,11 @@
     "@eslint/js": "^10.0.1",
     "@iconify-json/fa6-solid": "^1.2.4",
     "@vitejs/plugin-vue": "^6.1.1",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "eslint-plugin-vue": "^10.13.0",
     "globals": "^17.15.0",
-    "unplugin-icons": "^24.0.0",
+    "unplugin-icons": "^24.0.1",
     "unplugin-vue-components": "^32.1.0",
-    "vite": "^8.4.2"
+    "vite": "^8.4.3"
   }
 }
