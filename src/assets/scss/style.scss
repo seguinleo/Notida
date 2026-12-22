@@ -54,7 +54,8 @@ body {
   max-height: 100dvh;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  overflow: clip;
+  overscroll-behavior: none;
   color: var(--text);
   background: var(--theme-color);
   font-size: .9rem;
@@ -271,8 +272,8 @@ mark {
 div#bottom-bar {
   position: fixed;
   bottom: 1.5rem;
-  left: 0;
-  right: 0;
+  left: 4px;
+  right: 4px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1102,10 +1103,6 @@ button#btn-unlock-float {
 
   div#layout {
     align-items: flex-end;
-  }
-
-  div#bottom-bar {
-    width: 100vw;
   }
 
   main {

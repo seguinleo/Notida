@@ -357,7 +357,7 @@
           <div class="row">
             <p class="version">
               GPL-3.0 &copy;
-              <a href="https://github.com/seguinleo/Notida/" rel="noopener noreferrer">v27.0</a>
+              <a href="https://github.com/seguinleo/Notida/" rel="noopener noreferrer">v27.0.1</a>
             </p>
           </div>
         </div>

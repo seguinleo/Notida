@@ -1,3 +1,6 @@
+#----v27.0.1----#
+-Minor UI/UX fixes
+
 #----v27.0----# !! BREAKING CHANGES - DATABASE CHANGED !!
 -E2EE support
     -All notes in the cloud are now encrypted/decrypted on the client side; the server can never access the unencrypted content.
